@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Penalty Shootout - Modern Football Game</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Custom Game & Stadium Styling -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-slate-950 text-white min-h-screen flex flex-col justify-between overflow-hidden relative select-none">
+
+  <!-- ========================================== -->
+  <!-- 1. STADIUM BACKGROUND & VISUAL ENVIRONMENT -->
+  <!-- ========================================== -->
+  <div id="game-stage" class="absolute inset-0 w-full h-full overflow-hidden flex flex-col justify-end">
+    
+    <!-- Sky & Night Atmosphere -->
+    <div class="absolute inset-0 bg-gradient-to-b from-[#020611] via-[#071329] to-[#0c1f38] z-0"></div>
+
+    <!-- Volumetric Floodlight Beams -->
+    <div class="absolute top-0 left-0 w-1/2 h-full light-beam-left pointer-events-none z-10 opacity-70"></div>
+    <div class="absolute top-0 right-0 w-1/2 h-full light-beam-right pointer-events-none z-10 opacity-70"></div>
+
+    <!-- Stadium Pylons & Floodlight Clusters -->
+    <!-- Left Floodlight Tower -->
+    <div class="absolute top-3 sm:top-6 left-4 sm:left-12 z-20 flex flex-col items-center pointer-events-none">
+      <div class="p-2 sm:p-3 bg-slate-900/90 border border-slate-700 rounded-lg shadow-2xl floodlight-lens">
+        <div class="grid grid-cols-3 gap-1 sm:gap-1.5">
+          <div class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 bg-white rounded-full shadow-[0_0_12px_#fff]"></div>
+          <div class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 bg-white rounded-full shadow-[0_0_12px_#fff]"></div>
+          <div class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 bg-white rounded-full shadow-[0_0_12px_#fff]"></div>
+          <div class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 bg-white rounded-full shadow-[0_0_12px_#fff]"></div>
+          <div class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 bg-cyan-100 rounded-full shadow-[0_0_14px_#fff]"></div>
+          <div class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 bg-white rounded-full shadow-[0_0_12px_#fff]"></div>
+        </div>
+      </div>
+      <!-- Tower Truss -->
+      <div class="w-1.5 sm:w-2 h-16 sm:h-28 bg-gradient-to-b from-slate-700 to-slate-900 border-x border-slate-600/50"></div>
+    </div>
+
+    <!-- Right Floodlight Tower -->
+    <div class="absolute top-3 sm:top-6 right-4 sm:right-12 z-20 flex flex-col items-center pointer-events-none">
+      <div class="p-2 sm:p-3 bg-slate-900/90 border border-slate-700 rounded-lg shadow-2xl floodlight-lens">
+        <div class="grid grid-cols-3 gap-1 sm:gap-1.5">
+          <div class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 bg-white rounded-full shadow-[0_0_12px_#fff]"></div>
+          <div class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 bg-white rounded-full shadow-[0_0_12px_#fff]"></div>
+          <div class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 bg-white rounded-full shadow-[0_0_12px_#fff]"></div>
+          <div class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 bg-white rounded-full shadow-[0_0_12px_#fff]"></div>
+          <div class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 bg-cyan-100 rounded-full shadow-[0_0_14px_#fff]"></div>
+          <div class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 bg-white rounded-full shadow-[0_0_12px_#fff]"></div>
+        </div>
+      </div>
+      <!-- Tower Truss -->
+      <div class="w-1.5 sm:w-2 h-16 sm:h-28 bg-gradient-to-b from-slate-700 to-slate-900 border-x border-slate-600/50"></div>
+    </div>
+
+    <!-- Stadium Grandstand & Spectator Crowd (Multi-Tier Depth) -->
+    <div class="absolute top-[14%] sm:top-[16%] inset-x-0 h-44 sm:h-56 z-10 overflow-hidden flex flex-col justify-end pointer-events-none">
+      <!-- Upper Grandstand Tier & Roof Rim -->
+      <div class="h-12 sm:h-16 bg-gradient-to-b from-slate-950 via-slate-900/95 to-[#0d1829] flex flex-col justify-between px-6 py-1.5 border-b border-slate-700/60 relative">
+        <div class="w-4/5 mx-auto h-1.5 bg-slate-800/90 rounded-full shadow-[0_0_12px_rgba(148,163,184,0.2)]"></div>
+        <!-- Upper Tier Distant Crowd -->
+        <div class="w-full h-5 opacity-45 crowd-tier-upper"></div>
+      </div>
+
+      <!-- Lower Crowd Stand Rows (Atmospheric Silhouettes, Fan Colors & Camera Flashes) -->
+      <div class="w-full flex-1 bg-gradient-to-b from-[#0d1829] via-[#101e33] to-[#0a1422] relative crowd-animated">
+        <svg class="w-full h-full opacity-70" viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <defs>
+            <pattern id="crowdPattern" width="40" height="24" patternUnits="userSpaceOnUse">
+              <circle cx="8" cy="10" r="3.5" fill="#f43f5e" opacity="0.7" />
+              <circle cx="18" cy="8" r="3" fill="#38bdf8" opacity="0.8" />
+              <circle cx="28" cy="11" r="3.2" fill="#fbbf24" opacity="0.7" />
+              <circle cx="38" cy="9" r="3" fill="#e2e8f0" opacity="0.9" />
+              <circle cx="12" cy="18" r="3.8" fill="#10b981" opacity="0.75" />
+              <circle cx="24" cy="20" r="3.2" fill="#a855f7" opacity="0.8" />
+              <circle cx="34" cy="19" r="3.5" fill="#ffffff" opacity="0.85" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#crowdPattern)" />
+          <!-- Subtle Stadium Camera Flashes -->
+          <circle cx="180" cy="36" r="3" fill="#ffffff" class="crowd-flash" />
+          <circle cx="520" cy="24" r="2.5" fill="#e0f2fe" class="crowd-flash crowd-flash-delay-1" />
+          <circle cx="940" cy="44" r="3" fill="#fef3c7" class="crowd-flash crowd-flash-delay-2" />
+        </svg>
+      </div>
+
+      <!-- LED Pitch-Side Advertising Boards -->
+      <div class="w-full h-8 sm:h-11 bg-slate-950 border-y-2 border-amber-400/40 flex items-center justify-between px-3 sm:px-8 led-board overflow-hidden shadow-lg z-20">
+        <div class="flex items-center space-x-6 sm:space-x-12 text-[10px] sm:text-xs font-bold tracking-widest text-amber-300 whitespace-nowrap">
+          <span class="flex items-center gap-1.5"><span class="text-rose-500">⚽</span> CHAMPIONS LEAGUE SHOOTOUT</span>
+          <span class="hidden md:inline-flex items-center gap-1.5 text-cyan-300">★ PRECISION & POWER ★</span>
+          <span class="flex items-center gap-1.5 text-emerald-400">⚡ STRIKE FOR GLORY</span>
+          <span class="hidden sm:inline-flex items-center gap-1.5 text-purple-300">★ RESPECT THE GAME ★</span>
+          <span class="flex items-center gap-1.5 text-yellow-300">🏆 GOLDEN BOOT CUP</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Football Pitch & 3D Goal Arena -->
+    <div class="relative w-full h-[58%] sm:h-[60%] mb-[74px] sm:mb-[82px] z-20 flex flex-col justify-end bg-gradient-to-b from-[#114b29] via-[#1b7a43] to-[#239b56]">
+      
+      <!-- Vector Stadium Pitch with Perspective Depth -->
+      <div class="absolute inset-0 w-full h-full">
+        <svg id="pitch-svg" class="w-full h-full" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <!-- Pitch Grass Gradient -->
+            <linearGradient id="pitchGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#145a32" />
+              <stop offset="25%" stop-color="#1b7a43" />
+              <stop offset="60%" stop-color="#239b56" />
+              <stop offset="100%" stop-color="#2ecc71" />
+            </linearGradient>
+
+            <!-- Radial Light Pool under Floodlights -->
+            <radialGradient id="pitchLightPool" cx="50%" cy="60%" r="55%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+              <stop offset="45%" stop-color="#a8f5bb" stop-opacity="0.1" />
+              <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+            </radialGradient>
+
+            <!-- Goal Net Diamond Pattern -->
+            <pattern id="netMesh" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="16" height="16" fill="none" stroke="rgba(255,255,255,0.48)" stroke-width="1.1" />
+            </pattern>
+            <!-- Net Depth Shadow Pattern -->
+            <pattern id="netDeepMesh" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="12" height="12" fill="none" stroke="rgba(180,210,240,0.3)" stroke-width="0.9" />
+            </pattern>
+          </defs>
+
+          <!-- 1. Green Pitch Base -->
+          <polygon points="0,600 1000,600 840,40 160,40" fill="url(#pitchGrad)" />
+
+          <!-- Alternating Mown Grass Horizontal Perspective Stripes -->
+          <polygon points="175,55 825,55 810,95 190,95" fill="#166a36" opacity="0.65" />
+          <polygon points="205,145 795,145 778,205 222,205" fill="#166a36" opacity="0.6" />
+          <polygon points="240,270 760,270 735,350 265,350" fill="#166a36" opacity="0.55" />
+          <polygon points="295,435 705,435 670,550 330,550" fill="#166a36" opacity="0.5" />
+
+          <!-- Center Light Pool Beam Reflection -->
+          <polygon points="0,600 1000,600 840,40 160,40" fill="url(#pitchLightPool)" />
+
+          <!-- 2. Pitch Chalk Lines (with subtle turf glow) -->
+          <line x1="180" y1="180" x2="820" y2="180" stroke="rgba(255,255,255,0.2)" stroke-width="9" />
+          <line x1="220" y1="180" x2="780" y2="180" stroke="#ffffff" stroke-width="4.5" stroke-linecap="square" />
+          
+          <!-- 6-Yard Box -->
+          <polygon points="310,180 690,180 715,225 285,225" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.92" />
+
+          <!-- Penalty Area (18-yard box) -->
+          <polygon points="225,180 775,180 820,330 180,330" fill="none" stroke="#ffffff" stroke-width="3.5" opacity="0.95" />
+
+          <!-- Penalty Arc ("The D" outside the box) -->
+          <path d="M 400 330 A 105 50 0 0 0 600 330" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-dasharray="0" opacity="0.92" />
+
+          <!-- ========================================== -->
+          <!-- 3. REALISTIC 3D GOALPOST AND GOAL NET      -->
+          <!-- ========================================== -->
+          <!-- Goal Shadow on Ground -->
+          <polygon points="255,180 745,180 710,150 290,150" fill="rgba(0,0,0,0.4)" />
+
+          <!-- Back Net Depth Enclosure (Sides and Roof) -->
+          <!-- Rear Net Back Wall -->
+          <g id="goal-net-back">
+            <polygon points="295,78 705,78 720,155 280,155" fill="rgba(10,35,20,0.55)" />
+            <polygon points="295,78 705,78 720,155 280,155" fill="url(#netDeepMesh)" />
+          </g>
+
+          <!-- Net Roof (connecting front crossbar to rear crossbar) -->
+          <polygon points="250,30 750,30 705,78 295,78" fill="rgba(15,45,25,0.4)" />
+          <polygon points="250,30 750,30 705,78 295,78" fill="url(#netMesh)" />
+
+          <!-- Net Left Side Angle -->
+          <polygon points="250,30 295,78 280,155 250,180" fill="rgba(10,30,20,0.45)" />
+          <polygon points="250,30 295,78 280,155 250,180" fill="url(#netMesh)" />
+
+          <!-- Net Right Side Angle -->
+          <polygon points="750,30 705,78 720,155 750,180" fill="rgba(10,30,20,0.45)" />
+          <polygon points="750,30 705,78 720,155 750,180" fill="url(#netMesh)" />
+
+          <!-- Goal Post Rear Ground & Stanchion Bars -->
+          <polyline points="250,180 280,155 720,155 750,180" fill="none" stroke="#94a3b8" stroke-width="3.5" />
+          <line x1="250" y1="30" x2="295" y2="78" stroke="#cbd5e1" stroke-width="3" />
+          <line x1="750" y1="30" x2="705" y2="78" stroke="#cbd5e1" stroke-width="3" />
+
+          <!-- Front Net Main Backing Curtain -->
+          <polygon id="goal-net-curtain" points="250,30 750,30 750,180 250,180" fill="url(#netMesh)" opacity="0.85" />
+
+          <!-- FRONT GOALPOST FRAME (High-Definition Cylindrical White Posts) -->
+          <!-- Left Goal Post -->
+          <!-- Shadow side of post -->
+          <line x1="247" y1="28" x2="247" y2="182" stroke="#64748b" stroke-width="10" stroke-linecap="round" />
+          <!-- Main white post -->
+          <line x1="250" y1="30" x2="250" y2="180" stroke="#ffffff" stroke-width="9" stroke-linecap="round" />
+          <!-- Post specular highlight -->
+          <line x1="249" y1="32" x2="249" y2="178" stroke="#f8fafc" stroke-width="2.5" />
+
+          <!-- Right Goal Post -->
+          <line x1="753" y1="28" x2="753" y2="182" stroke="#64748b" stroke-width="10" stroke-linecap="round" />
+          <line x1="750" y1="30" x2="750" y2="180" stroke="#ffffff" stroke-width="9" stroke-linecap="round" />
+          <line x1="751" y1="32" x2="751" y2="178" stroke="#f8fafc" stroke-width="2.5" />
+
+          <!-- Crossbar -->
+          <!-- Bottom shadow of bar -->
+          <line x1="245" y1="32" x2="755" y2="32" stroke="#64748b" stroke-width="9" />
+          <!-- Main white crossbar -->
+          <line x1="246" y1="30" x2="754" y2="30" stroke="#ffffff" stroke-width="8.5" />
+          <!-- Top specular highlight on crossbar -->
+          <line x1="248" y1="28" x2="752" y2="28" stroke="#f8fafc" stroke-width="2" />
+
+          <!-- Rounded Corner Post Elbow Joints -->
+          <circle cx="250" cy="30" r="5" fill="#f8fafc" />
+          <circle cx="750" cy="30" r="5" fill="#f8fafc" />
+
+          <!-- ========================================== -->
+          <!-- 3B. 3x3 INTERACTIVE TARGET GRID (SVG)      -->
+          <!-- ========================================== -->
+          <!-- Covers the exact goal mouth: x = 250..750 (500px), y = 30..180 (150px) -->
+          <g id="target-grid" class="target-grid-group">
+            <!-- Row 0: Top -->
+            <g class="target-cell" data-target="top-left" data-row="0" data-col="0" tabindex="0" role="button" aria-label="Aim Top Left">
+              <rect x="253" y="33" width="164" height="48" rx="4" class="target-zone-rect" />
+              <circle cx="335" cy="57" r="14" class="target-ring" />
+              <circle cx="335" cy="57" r="4" class="target-dot" />
+            </g>
+            <g class="target-cell" data-target="top-center" data-row="0" data-col="1" tabindex="0" role="button" aria-label="Aim Top Center">
+              <rect x="418" y="33" width="164" height="48" rx="4" class="target-zone-rect" />
+              <circle cx="500" cy="57" r="14" class="target-ring" />
+              <circle cx="500" cy="57" r="4" class="target-dot" />
+            </g>
+            <g class="target-cell" data-target="top-right" data-row="0" data-col="2" tabindex="0" role="button" aria-label="Aim Top Right">
+              <rect x="583" y="33" width="164" height="48" rx="4" class="target-zone-rect" />
+              <circle cx="665" cy="57" r="14" class="target-ring" />
+              <circle cx="665" cy="57" r="4" class="target-dot" />
+            </g>
+
+            <!-- Row 1: Middle -->
+            <g class="target-cell" data-target="mid-left" data-row="1" data-col="0" tabindex="0" role="button" aria-label="Aim Middle Left">
+              <rect x="253" y="82" width="164" height="48" rx="4" class="target-zone-rect" />
+              <circle cx="335" cy="106" r="14" class="target-ring" />
+              <circle cx="335" cy="106" r="4" class="target-dot" />
+            </g>
+            <g class="target-cell is-selected" data-target="mid-center" data-row="1" data-col="1" tabindex="0" role="button" aria-label="Aim Middle Center">
+              <rect x="418" y="82" width="164" height="48" rx="4" class="target-zone-rect" />
+              <circle cx="500" cy="106" r="14" class="target-ring" />
+              <circle cx="500" cy="106" r="4" class="target-dot" />
+            </g>
+            <g class="target-cell" data-target="mid-right" data-row="1" data-col="2" tabindex="0" role="button" aria-label="Aim Middle Right">
+              <rect x="583" y="82" width="164" height="48" rx="4" class="target-zone-rect" />
+              <circle cx="665" cy="106" r="14" class="target-ring" />
+              <circle cx="665" cy="106" r="4" class="target-dot" />
+            </g>
+
+            <!-- Row 2: Bottom -->
+            <g class="target-cell" data-target="bot-left" data-row="2" data-col="0" tabindex="0" role="button" aria-label="Aim Bottom Left">
+              <rect x="253" y="131" width="164" height="47" rx="4" class="target-zone-rect" />
+              <circle cx="335" cy="154" r="14" class="target-ring" />
+              <circle cx="335" cy="154" r="4" class="target-dot" />
+            </g>
+            <g class="target-cell" data-target="bot-center" data-row="2" data-col="1" tabindex="0" role="button" aria-label="Aim Bottom Center">
+              <rect x="418" y="131" width="164" height="47" rx="4" class="target-zone-rect" />
+              <circle cx="500" cy="154" r="14" class="target-ring" />
+              <circle cx="500" cy="154" r="4" class="target-dot" />
+            </g>
+            <g class="target-cell" data-target="bot-right" data-row="2" data-col="2" tabindex="0" role="button" aria-label="Aim Bottom Right">
+              <rect x="583" y="131" width="164" height="47" rx="4" class="target-zone-rect" />
+              <circle cx="665" cy="154" r="14" class="target-ring" />
+              <circle cx="665" cy="154" r="4" class="target-dot" />
+            </g>
+          </g>
+
+          <!-- Impact Burst Effect (positioned dynamically on shot arrival) -->
+          <g id="impact-effect" class="opacity-0 pointer-events-none" transform="translate(500, 106)">
+            <circle cx="0" cy="0" r="18" fill="none" stroke="#ffffff" stroke-width="3" class="impact-ring" />
+            <circle cx="0" cy="0" r="8" fill="#fbbf24" class="impact-core" />
+          </g>
+
+          <!-- ========================================== -->
+          <!-- 3B. VISIBLE 3x3 AIMING TARGET GRID         -->
+          <!-- ========================================== -->
+          <g id="target-grid-layer" aria-label="Goal Target Grid">
+            <!-- Row 0: Top (y: 30..80) -->
+            <g class="target-zone" data-zone="top-left" data-row="0" data-col="0" role="button" tabindex="0" aria-label="Top Left">
+              <rect x="250" y="30" width="166.67" height="50" class="target-cell" />
+              <circle cx="333.33" cy="55" r="14" class="target-ring" />
+              <circle cx="333.33" cy="55" r="4" class="target-dot" />
+            </g>
+            <g class="target-zone" data-zone="top-center" data-row="0" data-col="1" role="button" tabindex="0" aria-label="Top Center">
+              <rect x="416.67" y="30" width="166.66" height="50" class="target-cell" />
+              <circle cx="500" cy="55" r="14" class="target-ring" />
+              <circle cx="500" cy="55" r="4" class="target-dot" />
+            </g>
+            <g class="target-zone" data-zone="top-right" data-row="0" data-col="2" role="button" tabindex="0" aria-label="Top Right">
+              <rect x="583.33" y="30" width="166.67" height="50" class="target-cell" />
+              <circle cx="666.67" cy="55" r="14" class="target-ring" />
+              <circle cx="666.67" cy="55" r="4" class="target-dot" />
+            </g>
+
+            <!-- Row 1: Middle (y: 80..130) -->
+            <g class="target-zone" data-zone="middle-left" data-row="1" data-col="0" role="button" tabindex="0" aria-label="Middle Left">
+              <rect x="250" y="80" width="166.67" height="50" class="target-cell" />
+              <circle cx="333.33" cy="105" r="14" class="target-ring" />
+              <circle cx="333.33" cy="105" r="4" class="target-dot" />
+            </g>
+            <g class="target-zone target-selected" data-zone="middle-center" data-row="1" data-col="1" role="button" tabindex="0" aria-label="Middle Center">
+              <rect x="416.67" y="80" width="166.66" height="50" class="target-cell" />
+              <circle cx="500" cy="105" r="14" class="target-ring" />
+              <circle cx="500" cy="105" r="4" class="target-dot" />
+            </g>
+            <g class="target-zone" data-zone="middle-right" data-row="1" data-col="2" role="button" tabindex="0" aria-label="Middle Right">
+              <rect x="583.33" y="80" width="166.67" height="50" class="target-cell" />
+              <circle cx="666.67" cy="105" r="14" class="target-ring" />
+              <circle cx="666.67" cy="105" r="4" class="target-dot" />
+            </g>
+
+            <!-- Row 2: Bottom (y: 130..180) -->
+            <g class="target-zone" data-zone="bottom-left" data-row="2" data-col="0" role="button" tabindex="0" aria-label="Bottom Left">
+              <rect x="250" y="130" width="166.67" height="50" class="target-cell" />
+              <circle cx="333.33" cy="155" r="14" class="target-ring" />
+              <circle cx="333.33" cy="155" r="4" class="target-dot" />
+            </g>
+            <g class="target-zone" data-zone="bottom-center" data-row="2" data-col="1" role="button" tabindex="0" aria-label="Bottom Center">
+              <rect x="416.67" y="130" width="166.66" height="50" class="target-cell" />
+              <circle cx="500" cy="155" r="14" class="target-ring" />
+              <circle cx="500" cy="155" r="4" class="target-dot" />
+            </g>
+            <g class="target-zone" data-zone="bottom-right" data-row="2" data-col="2" role="button" tabindex="0" aria-label="Bottom Right">
+              <rect x="583.33" y="130" width="166.67" height="50" class="target-cell" />
+              <circle cx="666.67" cy="155" r="14" class="target-ring" />
+              <circle cx="666.67" cy="155" r="4" class="target-dot" />
+            </g>
+          </g>
+
+          <!-- ========================================== -->
+          <!-- 4. GOALKEEPER (Modern Athletic SVG Avatar) -->
+          <!-- ========================================== -->
+          <g id="goalkeeper-entity" class="keeper-animated" transform="translate(0, 0)">
+            <!-- Goalkeeper Ground Shadow -->
+            <ellipse cx="500" cy="180" rx="34" ry="7" fill="rgba(0,0,0,0.55)" />
+
+            <!-- Goalkeeper Figure -->
+            <g id="keeper-body">
+              <!-- Boots -->
+              <!-- Left Boot -->
+              <ellipse cx="484" cy="178" rx="8" ry="4.5" fill="#f43f5e" />
+              <ellipse cx="483" cy="177" rx="6" ry="3" fill="#ffffff" />
+              <!-- Right Boot -->
+              <ellipse cx="516" cy="178" rx="8" ry="4.5" fill="#f43f5e" />
+              <ellipse cx="517" cy="177" rx="6" ry="3" fill="#ffffff" />
+
+              <!-- Socks -->
+              <path d="M 481 176 L 484 158 L 490 158 L 487 176 Z" fill="#0f172a" />
+              <path d="M 513 176 L 510 158 L 516 158 L 519 176 Z" fill="#0f172a" />
+              <line x1="483" y1="162" x2="489" y2="162" stroke="#38bdf8" stroke-width="2" />
+              <line x1="511" y1="162" x2="517" y2="162" stroke="#38bdf8" stroke-width="2" />
+
+              <!-- Legs / Knees in Ready Squat -->
+              <path d="M 484 158 L 487 142 L 495 142 L 490 158 Z" fill="#78350f" opacity="0.9" />
+              <path d="M 516 158 L 513 142 L 505 142 L 510 158 Z" fill="#78350f" opacity="0.9" />
+
+              <!-- Goalkeeper Shorts (Athletic Black with neon accents) -->
+              <path d="M 478 142 L 522 142 L 516 122 L 484 122 Z" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+              <line x1="480" y1="140" x2="485" y2="124" stroke="#a3e635" stroke-width="2" />
+              <line x1="520" y1="140" x2="515" y2="124" stroke="#a3e635" stroke-width="2" />
+
+              <!-- Goalkeeper Torso / Jersey (High-Vis Neon Lime & Emerald Geometric) -->
+              <path d="M 475 122 L 525 122 L 532 88 L 468 88 Z" fill="#84cc16" stroke="#4d7c0f" stroke-width="1.5" />
+              <!-- Jersey Pattern -->
+              <polygon points="485,122 515,122 505,88 495,88" fill="#15803d" opacity="0.35" />
+              <!-- Squad Number 1 -->
+              <text x="500" y="112" font-family="'Teko', sans-serif" font-size="18" font-weight="bold" fill="#0f172a" text-anchor="middle">1</text>
+
+              <!-- Left Arm (Ready / Spread Stance) -->
+              <path d="M 470 90 L 442 108 L 436 100 L 468 84 Z" fill="#84cc16" />
+              <!-- Left Goalkeeper Glove -->
+              <circle cx="434" cy="104" r="8" fill="#f97316" stroke="#ffffff" stroke-width="1.8" />
+              <ellipse cx="432" cy="102" rx="3.5" ry="5.5" fill="#1e293b" />
+
+              <!-- Right Arm (Ready / Spread Stance) -->
+              <path d="M 530 90 L 558 108 L 564 100 L 532 84 Z" fill="#84cc16" />
+              <!-- Right Goalkeeper Glove -->
+              <circle cx="566" cy="104" r="8" fill="#f97316" stroke="#ffffff" stroke-width="1.8" />
+              <ellipse cx="568" cy="102" rx="3.5" ry="5.5" fill="#1e293b" />
+
+              <!-- Head & Neck -->
+              <rect x="495" y="81" width="10" height="9" fill="#78350f" rx="2" />
+              <!-- Face -->
+              <ellipse cx="500" cy="74" rx="10" ry="12" fill="#92400e" />
+              <!-- Athletic Hairstyle -->
+              <path d="M 489 72 C 489 60 511 60 511 72 C 510 65 490 65 489 72 Z" fill="#0f172a" />
+              <!-- Headband -->
+              <path d="M 490 71 Q 500 69 510 71" stroke="#f8fafc" stroke-width="2" fill="none" />
+              <!-- Eyes focused on ball -->
+              <circle cx="496" cy="74" r="1.5" fill="#ffffff" />
+              <circle cx="496.5" cy="74.5" r="0.8" fill="#000000" />
+              <circle cx="504" cy="74" r="1.5" fill="#ffffff" />
+              <circle cx="504.5" cy="74.5" r="0.8" fill="#000000" />
+            </g>
+          </g>
+
+          <!-- ========================================== -->
+          <!-- 5. PENALTY SPOT & PERSPECTIVE DETAILS      -->
+          <!-- ========================================== -->
+          <!-- Penalty Spot (Official 12 yards mark) -->
+          <!-- Penalty Mark Shadow -->
+          <ellipse cx="500" cy="515" rx="22" ry="7.5" fill="rgba(0,0,0,0.35)" />
+          <!-- Penalty Spot White Chalk Marker -->
+          <ellipse cx="500" cy="514" rx="18" ry="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2" />
+          <ellipse cx="500" cy="513.5" rx="13" ry="4" fill="#ffffff" />
+          
+          <!-- Subtle Targeting Guide / Approach Marker Lines -->
+          <ellipse cx="500" cy="514" rx="35" ry="11" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" stroke-dasharray="4 4" />
+
+          <!-- ========================================== -->
+          <!-- 6. THE FOOTBALL (32-Panel Telstar Design)  -->
+          <!-- ========================================== -->
+          <!-- Ball Shadow onto the Pitch -->
+          <g id="ball-shadow-group" transform="translate(500, 511)">
+            <ellipse cx="0" cy="1" rx="32" ry="10" fill="rgba(0,0,0,0.6)" class="ball-shadow" />
+            <ellipse cx="0" cy="-1" rx="22" ry="6.5" fill="rgba(0,0,0,0.85)" />
+          </g>
+
+          <!-- Interactive Soccer Ball Group -->
+          <g id="football-entity" class="cursor-pointer ball-hover-effect" transform="translate(500, 478)">
+            <!-- Ball Base Spherical Gradient -->
+            <defs>
+              <radialGradient id="ballShading" cx="38%" cy="32%" r="65%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="55%" stop-color="#e2e8f0" />
+                <stop offset="85%" stop-color="#94a3b8" />
+                <stop offset="100%" stop-color="#334155" />
+              </radialGradient>
+              <linearGradient id="patchGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1e293b" />
+                <stop offset="100%" stop-color="#020617" />
+              </linearGradient>
+            </defs>
+
+            <!-- Sphere Outline -->
+            <circle cx="0" cy="0" r="32" fill="url(#ballShading)" stroke="#475569" stroke-width="1.5" />
+
+            <!-- Classic Black Pentagons & Seams -->
+            <!-- Central Pentagon -->
+            <polygon points="0,-10 9,-3 6,8 -6,8 -9,-3" fill="url(#patchGrad)" stroke="#0f172a" stroke-width="1" />
+
+            <!-- Surrounding Panels & Seam Lines -->
+            <!-- Top Seams & Panels -->
+            <line x1="0" y1="-10" x2="0" y2="-22" stroke="#1e293b" stroke-width="1.8" />
+            <polygon points="-7,-31 7,-31 11,-22 0,-22 -11,-22" fill="url(#patchGrad)" opacity="0.9" />
+
+            <!-- Top-Right Seam & Panel -->
+            <line x1="9" y1="-3" x2="20" y2="-8" stroke="#1e293b" stroke-width="1.8" />
+            <polygon points="20,-8 28,-4 31,-15 23,-21 16,-17" fill="url(#patchGrad)" opacity="0.95" />
+
+            <!-- Bottom-Right Seam & Panel -->
+            <line x1="6" y1="8" x2="16" y2="18" stroke="#1e293b" stroke-width="1.8" />
+            <polygon points="16,18 27,15 31,6 23,2 17,9" fill="url(#patchGrad)" opacity="0.95" />
+
+            <!-- Bottom-Left Seam & Panel -->
+            <line x1="-6" y1="8" x2="-16" y2="18" stroke="#1e293b" stroke-width="1.8" />
+            <polygon points="-16,18 -27,15 -31,6 -23,2 -17,9" fill="url(#patchGrad)" opacity="0.95" />
+
+            <!-- Top-Left Seam & Panel -->
+            <line x1="-9" y1="-3" x2="-20" y2="-8" stroke="#1e293b" stroke-width="1.8" />
+            <polygon points="-20,-8 -28,-4 -31,-15 -23,-21 -16,-17" fill="url(#patchGrad)" opacity="0.95" />
+
+            <!-- Hexagon Seam Connections -->
+            <line x1="0" y1="-22" x2="11" y2="-22" stroke="#334155" stroke-width="1.4" />
+            <line x1="0" y1="-22" x2="-11" y2="-22" stroke="#334155" stroke-width="1.4" />
+            <line x1="16" y1="18" x2="-16" y2="18" stroke="#334155" stroke-width="1.4" />
+            <line x1="28" y1="-4" x2="27" y2="15" stroke="#334155" stroke-width="1.4" />
+            <line x1="-28" y1="-4" x2="-27" y2="15" stroke="#334155" stroke-width="1.4" />
+
+            <!-- Specular Light Reflection Gloss -->
+            <ellipse cx="-10" cy="-14" rx="10" ry="6" fill="#ffffff" opacity="0.5" transform="rotate(-30, -10, -14)" />
+            <circle cx="-13" cy="-16" r="3" fill="#ffffff" opacity="0.75" />
+          </g>
+
+          <!-- Subtle Aim Trajectory Preview Line -->
+          <path id="aim-guide-line" d="M 500 478 Q 500 280 500 105" fill="none" stroke="rgba(251, 191, 36, 0.35)" stroke-width="2.5" stroke-dasharray="6 6" class="pointer-events-none transition-opacity duration-150" />
+
+          <!-- ========================================== -->
+          <!-- 7. PENALTY TAKER (Behind-Striker View)     -->
+          <!-- ========================================== -->
+          <g id="striker-entity" class="striker-ready pointer-events-none" transform="translate(422, 548)">
+            <!-- Striker Pitch Shadow -->
+            <ellipse cx="0" cy="46" rx="28" ry="8" fill="rgba(0,0,0,0.55)" />
+            <!-- Boots -->
+            <ellipse cx="-12" cy="42" rx="9" ry="5" fill="#0f172a" />
+            <ellipse cx="14" cy="44" rx="9" ry="5" fill="#0f172a" />
+            <ellipse cx="-12" cy="41" rx="6" ry="2.5" fill="#38bdf8" />
+            <ellipse cx="14" cy="43" rx="6" ry="2.5" fill="#38bdf8" />
+            <!-- Socks -->
+            <path d="M -16 40 L -13 18 L -6 18 L -8 40 Z" fill="#f8fafc" />
+            <path d="M 9 42 L 7 20 L 14 20 L 18 42 Z" fill="#f8fafc" />
+            <!-- Legs -->
+            <path d="M -14 18 L -11 2 L -2 2 L -6 18 Z" fill="#92400e" />
+            <path d="M 6 20 L 4 2 L 13 2 L 15 20 Z" fill="#92400e" />
+            <!-- Shorts -->
+            <path d="M -18 4 L 18 4 L 14 -20 L -14 -20 Z" fill="#0f172a" stroke="#334155" stroke-width="1.2" />
+            <!-- Jersey (Back View - Royal Blue & Gold #10) -->
+            <path d="M -20 -20 L 20 -20 L 26 -62 L -26 -62 Z" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.5" />
+            <path d="M -26 -62 L -38 -42 L -30 -36 L -20 -52 Z" fill="#1d4ed8" />
+            <path d="M 26 -62 L 38 -42 L 30 -36 L 20 -52 Z" fill="#1d4ed8" />
+            <text x="0" y="-33" font-family="'Teko', sans-serif" font-size="22" font-weight="bold" fill="#fbbf24" text-anchor="middle">10</text>
+            <!-- Head (Back View) -->
+            <circle cx="0" cy="-74" r="11" fill="#1e293b" />
+            <path d="M -8 -68 Q 0 -64 8 -68" fill="#92400e" />
+          </g>
+
+          <!-- Brief Shot Impact FX Layer -->
+          <g id="shot-impact-layer" class="pointer-events-none"></g>
+        </svg>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 2. BROADCAST SCOREBOARD & GAME HUD         -->
+  <!-- ========================================== -->
+  <header id="game-hud" class="relative z-30 w-full pt-3 px-3 sm:px-6 max-w-7xl mx-auto flex flex-col gap-2 pointer-events-auto">
+    <div class="flex items-center justify-between gap-2 sm:gap-4">
+      
+      <!-- Left: Match Badge & Round Indicator -->
+      <div class="flex items-center gap-2">
+        <div class="glass-pill px-3 py-1.5 rounded-xl flex items-center gap-2 shadow-lg">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <div class="flex flex-col">
+            <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 leading-none">Tournament</span>
+            <span id="hud-match-title" class="text-xs sm:text-sm font-extrabold text-amber-400 tracking-wide font-teko">FINAL CUP</span>
+          </div>
+        </div>
+
+        <!-- Mode Badge -->
+        <div id="hud-mode-pill" class="hidden sm:flex glass-pill px-3 py-1.5 rounded-xl items-center gap-1.5 text-xs font-semibold text-cyan-300">
+          <span id="hud-mode-icon">🏆</span>
+          <span id="hud-mode-text">MATCH MODE</span>
+        </div>
+      </div>
+
+      <!-- Center: Broadcast Live Scoreboard -->
+      <div class="glass-panel px-3 sm:px-6 py-1.5 sm:py-2 rounded-2xl flex items-center gap-3 sm:gap-6 shadow-2xl border border-slate-700/60">
+        <!-- Striker (Player) Score -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="flex flex-col items-end">
+            <span id="player-name-label" class="text-[10px] sm:text-xs font-bold text-slate-300 tracking-wider">YOU</span>
+            <!-- 5 Shootout Attempt Dots -->
+            <div id="striker-dots" class="flex gap-1 mt-0.5">
+              <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-amber-400/80 ring-1 ring-amber-300"></span>
+              <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-slate-600/70 border border-slate-500"></span>
+              <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-slate-600/70 border border-slate-500"></span>
+              <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-slate-600/70 border border-slate-500"></span>
+              <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-slate-600/70 border border-slate-500"></span>
+            </div>
+          </div>
+          <span id="score-player" class="font-teko text-2xl sm:text-4xl font-black text-amber-400 leading-none min-w-[20px] text-center">0</span>
+        </div>
+
+        <!-- VS / Shot Divider -->
+        <div class="flex flex-col items-center">
+          <span class="text-[10px] uppercase font-black text-slate-400 tracking-widest">VS</span>
+          <span class="text-[9px] font-bold text-cyan-300 mt-[-2px]" id="round-indicator">SHOT 1/5</span>
+          <span class="text-[8px] font-semibold text-slate-400 leading-none mt-0.5" id="shots-remaining-label">5 LEFT</span>
+        </div>
+
+        <!-- AI Opponent Score -->
+        <div id="score-keeper-wrap" class="flex items-center gap-2 sm:gap-3">
+          <span id="score-keeper" class="font-teko text-2xl sm:text-4xl font-black text-rose-400 leading-none min-w-[20px] text-center">0</span>
+          <div class="flex flex-col items-start">
+            <span id="keeper-name-label" class="text-[10px] sm:text-xs font-bold text-slate-300 tracking-wider">AI RIVAL</span>
+            <!-- 5 Shootout Attempt Dots -->
+            <div id="keeper-dots" class="flex gap-1 mt-0.5">
+              <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-slate-600/70 border border-slate-500"></span>
+              <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-slate-600/70 border border-slate-500"></span>
+              <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-slate-600/70 border border-slate-500"></span>
+              <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-slate-600/70 border border-slate-500"></span>
+              <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-slate-600/70 border border-slate-500"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Utility Controls (Sound, Help, Menu) -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Sound Toggle Button -->
+        <button id="hud-sound-btn" class="glass-pill p-2 sm:px-3 sm:py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/80 transition active:scale-95 flex items-center gap-1.5" title="Toggle Sound">
+          <span id="hud-sound-icon" class="text-base sm:text-lg">🔊</span>
+          <span id="hud-sound-label" class="hidden md:inline text-xs font-semibold">ON</span>
+        </button>
+
+        <!-- Instructions / Help Button -->
+        <button id="hud-help-btn" class="glass-pill p-2 sm:px-3 sm:py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/80 transition active:scale-95 flex items-center gap-1.5" title="Instructions">
+          <span class="text-base sm:text-lg">❓</span>
+          <span class="hidden md:inline text-xs font-semibold">HELP</span>
+        </button>
+
+        <!-- Return to Main Menu Button -->
+        <button id="hud-menu-btn" class="glass-pill px-3 py-2 rounded-xl text-amber-300 hover:text-amber-200 hover:bg-amber-500/20 border border-amber-400/30 transition active:scale-95 flex items-center gap-1.5 text-xs font-bold font-teko text-base sm:text-lg tracking-wider" title="Open Main Menu">
+          <span>☰</span>
+          <span class="hidden sm:inline">MENU</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Sub-HUD: Match Status, Practice Stats & Power Indicator -->
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs px-2 opacity-95">
+      <!-- Match Status Pill -->
+      <div class="glass-pill px-2.5 py-1 rounded-lg flex items-center gap-1.5 text-[11px] font-semibold text-slate-300 pointer-events-none">
+        <span>📢</span>
+        <span>STATUS:</span>
+        <span id="hud-match-status" class="text-emerald-400 font-bold tracking-wide">YOUR KICK</span>
+      </div>
+
+      <!-- Practice Stats & Reset (Visible in Practice Mode) -->
+      <div id="practice-stats-bar" class="hidden glass-pill px-3 py-1 rounded-lg flex items-center gap-2.5 text-[11px] font-semibold text-slate-200 pointer-events-auto">
+        <span>G: <strong id="practice-goals" class="text-emerald-400">0</strong></span>
+        <span>S: <strong id="practice-saves" class="text-amber-400">0</strong></span>
+        <span>M: <strong id="practice-misses" class="text-rose-400">0</strong></span>
+        <span>ACC: <strong id="practice-accuracy" class="text-cyan-300">0%</strong></span>
+        <button id="practice-reset-btn" type="button" class="ml-1 px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-amber-300 font-bold text-[10px] transition active:scale-95">
+          RESET
+        </button>
+      </div>
+
+      <!-- Target Reticle Hint -->
+      <div id="hud-target-hint" class="glass-pill px-3 py-1 rounded-lg text-[11px] font-semibold text-amber-300 tracking-wide pointer-events-none">
+        🎯 TARGET: <span id="hud-selected-target" class="text-white font-bold">MID CENTER</span>
+      </div>
+
+      <!-- Accuracy / Power Indicator -->
+      <div class="glass-pill px-2.5 py-1 rounded-lg flex items-center gap-1.5 text-[11px] font-semibold text-slate-300 pointer-events-none">
+        <span>⚡ POWER:</span>
+        <span id="hud-power-display" class="text-cyan-400 font-mono">75%</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Empty middle space for game pitch visibility -->
+  <main class="flex-1 relative pointer-events-none">
+    <!-- Shot Result Banner Overlay (GOAL! / SAVED! / MISS!) -->
+    <div id="shot-result-banner" class="hidden fixed inset-x-0 top-[34%] sm:top-[32%] z-40 flex items-center justify-center pointer-events-none px-4">
+      <div id="shot-result-card" class="glass-panel px-8 sm:px-12 py-3 sm:py-4 rounded-3xl border-2 shadow-2xl text-center transform scale-75 opacity-0 transition-all duration-200">
+        <div id="shot-result-text" class="font-teko text-5xl sm:text-7xl font-black tracking-widest leading-none">GOAL!</div>
+        <div id="shot-result-sub" class="text-xs sm:text-sm font-semibold tracking-wider text-slate-200 mt-1">UNSTOPPABLE STRIKE</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================== -->
+  <!-- 2B. SHOOTING CONTROLS DOCK                 -->
+  <!-- ========================================== -->
+  <footer id="shot-controls-dock" class="relative z-30 w-full pb-2 sm:pb-4 px-3 sm:px-6 max-w-3xl mx-auto pointer-events-auto">
+    <!-- Double-Tap Status & Toggle Strip -->
+    <div class="flex items-center justify-between gap-2 mb-1.5 px-1">
+      <div id="double-tap-hint-pill" class="glass-pill px-2.5 py-1 rounded-lg flex items-center gap-2 text-[10px] sm:text-xs font-semibold text-slate-300 flex-1 max-w-sm">
+        <span id="double-tap-hint-text" class="truncate">👆 Tap target twice quickly to shoot</span>
+        <div id="double-tap-meter-track" class="hidden w-20 sm:w-28 h-2 rounded-full bg-slate-800 overflow-hidden border border-slate-600/60 shrink-0">
+          <div id="double-tap-meter-fill" class="h-full w-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 origin-left"></div>
+        </div>
+      </div>
+      <button
+        id="double-tap-toggle-btn"
+        type="button"
+        class="glass-pill px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-bold text-emerald-300 border border-emerald-400/30 hover:bg-slate-800/80 active:scale-95 transition flex items-center gap-1 shrink-0"
+        title="Toggle Double-Tap Shooting"
+      >
+        <span>👆</span>
+        <span id="double-tap-toggle-label">2x TAP: ON</span>
+      </button>
+    </div>
+
+    <div class="glass-panel px-3 sm:px-5 py-2.5 sm:py-3 rounded-2xl border border-slate-700/70 shadow-2xl flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 sm:gap-5">
+      
+      <!-- Selected Target Readout -->
+      <div class="flex items-center gap-2 min-w-[115px]">
+        <span class="text-lg sm:text-xl">🎯</span>
+        <div class="flex flex-col">
+          <span class="text-[9px] sm:text-[10px] uppercase font-bold tracking-wider text-slate-400 leading-none">Target</span>
+          <span id="controls-target-label" class="font-teko text-lg sm:text-xl font-bold text-amber-300 tracking-wide leading-tight">MID CENTER</span>
+        </div>
+      </div>
+
+      <!-- Adjustable Shot Power Meter -->
+      <div class="flex-1 min-w-[160px] flex flex-col gap-1">
+        <div class="flex items-center justify-between text-[10px] sm:text-xs font-bold tracking-wider">
+          <span class="text-slate-300 flex items-center gap-1">⚡ SHOT POWER</span>
+          <span id="power-value-label" class="font-mono text-cyan-300">75%</span>
+        </div>
+        <div class="relative flex items-center">
+          <input
+            id="power-slider"
+            type="range"
+            min="20"
+            max="100"
+            step="1"
+            value="75"
+            aria-label="Shot Power"
+            class="power-range-input w-full cursor-pointer"
+          />
+        </div>
+        <div class="flex justify-between text-[9px] text-slate-400 font-semibold">
+          <span>CONTROL</span>
+          <span class="text-amber-400/90">POWER</span>
+          <span class="text-rose-400/90">RISK</span>
+        </div>
+      </div>
+
+      <!-- Shoot Action Button -->
+      <button
+        id="shoot-btn"
+        type="button"
+        class="w-full sm:w-auto px-6 sm:px-8 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 via-green-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 font-teko text-2xl sm:text-3xl font-black tracking-wider shadow-lg shadow-emerald-500/30 active:scale-95 transition flex items-center justify-center gap-2"
+      >
+        <span>⚽</span>
+        <span>SHOOT</span>
+      </button>
+
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- 3. MAIN MENU OVERLAY                       -->
+  <!-- ========================================== -->
+  <div id="main-menu" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md transition-all duration-300">
+    <div class="w-full max-w-md glass-panel p-6 sm:p-8 rounded-3xl border border-slate-700/70 shadow-2xl flex flex-col items-center text-center relative overflow-hidden">
+      
+      <!-- Decorative Stadium Lights Background inside Modal -->
+      <div class="absolute -top-20 -left-20 w-44 h-44 bg-amber-500/15 rounded-full filter blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-20 -right-20 w-44 h-44 bg-cyan-500/15 rounded-full filter blur-3xl pointer-events-none"></div>
+
+      <!-- Championship Badge Icon -->
+      <div class="w-16 h-16 sm:w-20 sm:h-20 mb-3 bg-gradient-to-tr from-amber-500 via-yellow-400 to-amber-200 rounded-2xl flex items-center justify-center shadow-lg shadow-amber-500/30 transform hover:rotate-6 transition">
+        <span class="text-3xl sm:text-4xl">⚽</span>
+      </div>
+
+      <!-- Main Game Title -->
+      <h1 class="text-4xl sm:text-5xl font-black font-teko tracking-wider uppercase text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 drop-shadow-[0_2px_12px_rgba(245,158,11,0.5)]">
+        PENALTY SHOOTOUT
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-400 font-medium tracking-wide mb-6">
+        Step up to the spot. Beat the keeper. Glory awaits.
+      </p>
+
+      <!-- Menu Action Buttons -->
+      <div class="w-full flex flex-col gap-3 font-teko tracking-wider">
+        <!-- Play / Tournament Button -->
+        <button id="menu-btn-play" class="w-full py-3 sm:py-3.5 px-6 rounded-2xl bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-2xl sm:text-3xl font-black shadow-xl btn-primary-glow active:scale-[0.98] transition flex items-center justify-center gap-2">
+          <span>▶</span>
+          <span>PLAY MATCH</span>
+        </button>
+
+        <!-- Practice Mode Button -->
+        <button id="menu-btn-practice" class="w-full py-2.5 sm:py-3 px-6 rounded-2xl bg-slate-800/90 hover:bg-slate-700/90 border border-slate-600/70 text-cyan-300 hover:text-cyan-200 text-xl sm:text-2xl font-bold shadow-lg active:scale-[0.98] transition flex items-center justify-center gap-2">
+          <span>🎯</span>
+          <span>PRACTICE MODE</span>
+        </button>
+
+        <!-- Challenge Mode Button -->
+        <button id="menu-btn-challenge" class="w-full py-2.5 sm:py-3 px-6 rounded-2xl bg-slate-800/90 hover:bg-slate-700/90 border border-slate-600/70 text-emerald-300 hover:text-emerald-200 text-xl sm:text-2xl font-bold shadow-lg active:scale-[0.98] transition flex items-center justify-center gap-2">
+          <span>⚡</span>
+          <span>CHALLENGE MODE</span>
+        </button>
+      </div>
+
+      <!-- Secondary Controls: Sound & Instructions -->
+      <div class="w-full grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-slate-800">
+        <!-- Sound Toggle Button -->
+        <button id="menu-btn-sound" class="py-2.5 px-4 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition active:scale-95">
+          <span id="menu-sound-icon">🔊</span>
+          <span id="menu-sound-text">SOUND: ON</span>
+        </button>
+
+        <!-- Instructions Button -->
+        <button id="menu-btn-instructions" class="py-2.5 px-4 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition active:scale-95">
+          <span>📖</span>
+          <span>HOW TO PLAY</span>
+        </button>
+      </div>
+
+      <!-- Footer Version Stamp -->
+      <div class="mt-4 text-[11px] text-slate-500 font-medium">
+        Stage 1 Visual Release • v1.0.0
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 4. INSTRUCTIONS MODAL                      -->
+  <!-- ========================================== -->
+  <div id="instructions-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-lg hidden transition-all duration-300">
+    <div class="w-full max-w-lg glass-panel p-6 sm:p-8 rounded-3xl border border-slate-700 shadow-2xl flex flex-col relative max-h-[90vh]">
+      
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">📋</span>
+          <h2 class="text-2xl sm:text-3xl font-black font-teko text-amber-400 tracking-wider">HOW TO PLAY</h2>
+        </div>
+        <button id="instructions-close-x" class="text-slate-400 hover:text-white text-2xl font-bold px-2 py-1 transition" title="Close">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Body (Scrollable) -->
+      <div class="overflow-y-auto custom-scroll py-4 space-y-4 text-xs sm:text-sm text-slate-300">
+        
+        <!-- Rule 1: The Goal -->
+        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 flex items-start gap-3">
+          <span class="text-2xl sm:text-3xl">🥅</span>
+          <div>
+            <h3 class="font-bold text-amber-300 text-sm sm:text-base">1. The Objective</h3>
+            <p class="text-slate-400 mt-0.5">
+              Step up to the penalty spot 12 yards from the goal line. Outwit the goalkeeper and hit the back of the net to lead your team to trophy victory.
+            </p>
+          </div>
+        </div>
+
+        <!-- Rule 2: Aim & Curve (Future Mechanics Preview) -->
+        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 flex items-start gap-3">
+          <span class="text-2xl sm:text-3xl">🎯</span>
+          <div>
+            <h3 class="font-bold text-cyan-300 text-sm sm:text-base">2. Aim & Trajectory</h3>
+            <p class="text-slate-400 mt-0.5">
+              Swipe or drag from the ball towards any quadrant of the goal. Aim for the top corners where the goalkeeper cannot reach.
+            </p>
+          </div>
+        </div>
+
+        <!-- Rule 3: Power & Curve -->
+        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 flex items-start gap-3">
+          <span class="text-2xl sm:text-3xl">⚡</span>
+          <div>
+            <h3 class="font-bold text-emerald-300 text-sm sm:text-base">3. Power & Curl</h3>
+            <p class="text-slate-400 mt-0.5">
+              Fast swipes deliver blistering power shots. Curve your gesture to bend the ball around the keeper's diving hands.
+            </p>
+          </div>
+        </div>
+
+        <!-- Rule 4: Match Formats -->
+        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 flex items-start gap-3">
+          <span class="text-2xl sm:text-3xl">🏆</span>
+          <div>
+            <h3 class="font-bold text-purple-300 text-sm sm:text-base">4. Game Modes</h3>
+            <p class="text-slate-400 mt-0.5">
+              <strong class="text-slate-200">Play Match:</strong> Classical best-of-5 penalty shootout.<br />
+              <strong class="text-slate-200">Practice:</strong> Unlimited shots to perfect your curve.<br />
+              <strong class="text-slate-200">Challenge:</strong> Hit moving targets under time pressure.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="pt-4 border-t border-slate-800">
+        <button id="instructions-close-btn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-teko text-xl sm:text-2xl font-black tracking-wider transition active:scale-98">
+          GOT IT, LET'S PLAY!
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 5. MATCH RESULT MODAL                      -->
+  <!-- ========================================== -->
+  <div id="match-result-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-lg hidden opacity-0 transition-all duration-300">
+    <div class="w-full max-w-md glass-panel p-6 sm:p-8 rounded-3xl border border-slate-700/80 shadow-2xl flex flex-col items-center text-center relative overflow-hidden">
+      <div id="result-outcome-badge" class="px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase mb-2 bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+        FINAL WHISTLE
+      </div>
+
+      <h2 id="result-outcome-title" class="font-teko text-5xl sm:text-6xl font-black tracking-wider text-emerald-400 leading-none">
+        VICTORY!
+      </h2>
+      <p id="result-outcome-sub" class="text-xs sm:text-sm text-slate-300 font-medium mt-1 mb-4">
+        You won the penalty shootout!
+      </p>
+
+      <!-- Final Score Box -->
+      <div class="w-full py-3 px-4 rounded-2xl bg-slate-900/80 border border-slate-700/70 mb-4 flex items-center justify-center gap-4">
+        <div class="flex flex-col items-center">
+          <span class="text-[10px] font-bold text-slate-400 tracking-wider">YOU</span>
+          <span id="result-player-score" class="font-teko text-4xl font-black text-amber-400 leading-none">0</span>
+        </div>
+        <span class="font-teko text-2xl text-slate-500 font-bold">-</span>
+        <div class="flex flex-col items-center">
+          <span id="result-ai-label" class="text-[10px] font-bold text-slate-400 tracking-wider">AI RIVAL</span>
+          <span id="result-ai-score" class="font-teko text-4xl font-black text-rose-400 leading-none">0</span>
+        </div>
+      </div>
+
+      <!-- Shooting Breakdown Stats -->
+      <div class="w-full grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-6">
+        <div class="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800">
+          <div class="text-[10px] font-bold text-slate-400">GOALS</div>
+          <div id="result-stat-goals" class="font-teko text-2xl font-bold text-emerald-400 leading-tight">0</div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800">
+          <div class="text-[10px] font-bold text-slate-400">SAVED</div>
+          <div id="result-stat-saves" class="font-teko text-2xl font-bold text-amber-400 leading-tight">0</div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800">
+          <div class="text-[10px] font-bold text-slate-400">MISSED</div>
+          <div id="result-stat-misses" class="font-teko text-2xl font-bold text-rose-400 leading-tight">0</div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800">
+          <div class="text-[10px] font-bold text-slate-400">ACCURACY</div>
+          <div id="result-stat-accuracy" class="font-teko text-2xl font-bold text-cyan-300 leading-tight">0%</div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="w-full grid grid-cols-2 gap-3 font-teko tracking-wider">
+        <button id="result-play-again-btn" type="button" class="py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-slate-950 text-2xl font-black shadow-lg active:scale-95 transition">
+          PLAY AGAIN
+        </button>
+        <button id="result-main-menu-btn" type="button" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-2xl font-bold shadow-lg active:scale-95 transition">
+          MAIN MENU
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vanilla JavaScript Controller -->
+  <script src="script.js"></script>
+</body>
+</html>

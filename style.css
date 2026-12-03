@@ -1,0 +1,559 @@
+/* Custom Stadium & Visual Game Environment Styles */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Teko:wght@500;600;700&display=swap');
+
+body {
+  font-family: 'Outfit', sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  overflow: hidden;
+  background-color: #050b14;
+}
+
+.font-teko {
+  font-family: 'Teko', sans-serif;
+  letter-spacing: 0.05em;
+}
+
+/* Atmospheric Volumetric Light Beams */
+.light-beam-left,
+.light-beam-right {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, rgba(180, 220, 255, 0.15) 35%, rgba(0, 0, 0, 0) 75%);
+  filter: blur(12px);
+  clip-path: polygon(0 0, 100% 0, 80% 100%, 20% 100%);
+}
+
+.light-beam-left {
+  transform-origin: top left;
+  animation: beamFlickerLeft 8s ease-in-out infinite alternate;
+}
+
+.light-beam-right {
+  background: linear-gradient(225deg, rgba(255, 255, 255, 0.45) 0%, rgba(180, 220, 255, 0.15) 35%, rgba(0, 0, 0, 0) 75%);
+  transform-origin: top right;
+  animation: beamFlickerRight 7s ease-in-out infinite alternate;
+}
+
+@keyframes beamFlickerLeft {
+  0% { opacity: 0.75; transform: rotate(-2deg); }
+  100% { opacity: 0.95; transform: rotate(1deg); }
+}
+
+@keyframes beamFlickerRight {
+  0% { opacity: 0.8; transform: rotate(2deg); }
+  100% { opacity: 1; transform: rotate(-1deg); }
+}
+
+/* Floodlight Bloom Glow */
+.floodlight-lens {
+  background: radial-gradient(circle, #ffffff 0%, rgba(200, 235, 255, 0.8) 30%, rgba(100, 180, 255, 0.2) 65%, transparent 75%);
+  filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.9));
+}
+
+/* Crowd Layer Subtle Motion */
+@keyframes crowdCheer {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+.crowd-animated {
+  animation: crowdCheer 3s ease-in-out infinite;
+}
+
+/* LED Advertising Boards marquee pulse */
+@keyframes ledGlow {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.6)); }
+  50% { filter: drop-shadow(0 0 12px rgba(244, 63, 94, 0.8)); }
+}
+
+.led-board {
+  animation: ledGlow 4s infinite ease-in-out;
+}
+
+/* Goalkeeper Idle Line Shuffle & Anticipation */
+@keyframes keeperIdleStance {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  25% { transform: translate(-7px, -3px) scale(1.008, 0.995); }
+  50% { transform: translate(0px, -1px) scale(1); }
+  75% { transform: translate(7px, -3px) scale(1.008, 0.995); }
+}
+
+.keeper-animated {
+  animation: keeperIdleStance 2.2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* Striker Ready Breathing */
+@keyframes strikerReadyStance {
+  0%, 100% { transform: translate(422px, 548px) scale(1); }
+  50% { transform: translate(422px, 545px) scale(1.01, 0.992); }
+}
+
+.striker-ready {
+  animation: strikerReadyStance 2s ease-in-out infinite;
+}
+
+/* Stadium Camera Flashes & Upper Crowd Tier */
+.crowd-tier-upper {
+  background-image: radial-gradient(circle, rgba(226, 232, 240, 0.5) 1.5px, transparent 1.5px);
+  background-size: 14px 8px;
+}
+
+@keyframes crowdFlash {
+  0%, 88%, 100% { opacity: 0; transform: scale(0.8); }
+  92% { opacity: 0.95; transform: scale(1.8); }
+}
+
+.crowd-flash {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: crowdFlash 4.2s infinite ease-out;
+}
+.crowd-flash-delay-1 { animation-delay: 1.4s; }
+.crowd-flash-delay-2 { animation-delay: 2.7s; }
+
+/* Cinematic Camera Zoom */
+#game-stage {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: 50% 42%;
+}
+
+.stage-camera-zoom {
+  transform: scale(1.045);
+}
+
+/* Football 3D Depth & Shadow */
+.ball-shadow {
+  filter: blur(3px);
+}
+
+.ball-hover-effect {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ball-hover-effect:hover {
+  transform: scale(1.05) translateY(-3px);
+  filter: drop-shadow(0 15px 12px rgba(0, 0, 0, 0.4));
+}
+
+/* Pulse Glow for Primary Play Button */
+@keyframes goldPulse {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.5), 0 0 35px rgba(245, 158, 11, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(245, 158, 11, 0.8), 0 0 55px rgba(245, 158, 11, 0.4);
+  }
+}
+
+.btn-primary-glow {
+  animation: goldPulse 2s infinite ease-in-out;
+}
+
+/* Custom Glassmorphism */
+.glass-panel {
+  background: rgba(10, 20, 35, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.glass-pill {
+  background: rgba(15, 28, 48, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Custom Scrollbar for Instructions Modal */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 9999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.6);
+  border-radius: 9999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.8);
+}
+
+/* ========================================== */
+/* Stage 2: 3x3 Target Grid & Shooting UI     */
+/* ========================================== */
+.target-zone {
+  cursor: pointer;
+  touch-action: manipulation;
+  outline: none;
+}
+
+.target-cell {
+  fill: rgba(15, 23, 42, 0.14);
+  stroke: rgba(255, 255, 255, 0.25);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+  transition: fill 0.16s ease, stroke 0.16s ease;
+}
+
+.target-ring {
+  fill: rgba(15, 23, 42, 0.25);
+  stroke: rgba(255, 255, 255, 0.45);
+  stroke-width: 1.6;
+  transition: transform 0.16s ease, stroke 0.16s ease, fill 0.16s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.target-dot {
+  fill: rgba(255, 255, 255, 0.55);
+  transition: fill 0.16s ease, transform 0.16s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.target-zone:hover .target-cell,
+.target-zone:focus-visible .target-cell {
+  fill: rgba(56, 189, 248, 0.18);
+  stroke: rgba(125, 211, 252, 0.85);
+}
+
+.target-zone:hover .target-ring,
+.target-zone:focus-visible .target-ring {
+  stroke: #38bdf8;
+  transform: scale(1.1);
+}
+
+.target-zone.target-selected .target-cell {
+  fill: rgba(245, 158, 11, 0.22);
+  stroke: rgba(251, 191, 36, 0.95);
+  stroke-width: 2;
+  stroke-dasharray: none;
+}
+
+.target-zone.target-selected .target-ring {
+  fill: rgba(245, 158, 11, 0.22);
+  stroke: #fbbf24;
+  stroke-width: 2.4;
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.9));
+}
+
+.target-zone.target-selected .target-dot {
+  fill: #fde047;
+  transform: scale(1.25);
+}
+
+@keyframes armedPulse {
+  0%, 100% { transform: scale(1.15); }
+  50% { transform: scale(1.38); }
+}
+
+.target-zone.target-armed .target-ring {
+  stroke: #34d399;
+  stroke-width: 3;
+  fill: rgba(16, 185, 129, 0.28);
+  filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.95));
+  animation: armedPulse 0.35s ease-in-out infinite;
+}
+
+.target-zone.target-armed .target-dot {
+  fill: #34d399;
+}
+
+#pitch-svg {
+  touch-action: manipulation;
+}
+
+.target-grid-locked {
+  pointer-events: none;
+  opacity: 0.45;
+  transition: opacity 0.2s ease;
+}
+
+/* Goalkeeper Dive State */
+.keeper-diving {
+  animation: none !important;
+}
+
+/* Net Ripple on Goal */
+@keyframes netRipple {
+  0% { opacity: 0.85; transform: scale(1); }
+  40% { opacity: 1; transform: scale(1.015, 1.02); }
+  100% { opacity: 0.85; transform: scale(1); }
+}
+
+.net-ripple {
+  transform-origin: 500px 105px;
+  animation: netRipple 0.45s ease-out;
+}
+
+/* Shot Impact Ring */
+@keyframes impactBurst {
+  0% { transform: scale(0.35); opacity: 0.95; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+.impact-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: impactBurst 0.42s ease-out forwards;
+}
+
+/* Power Range Slider */
+.power-range-input {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #10b981 0%, #f59e0b 65%, #f43f5e 100%);
+  outline: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.power-range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.power-range-input::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.power-range-input::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+  cursor: pointer;
+}
+
+/* Shot Result Banner States */
+.result-goal {
+  border-color: rgba(16, 185, 129, 0.85) !important;
+  box-shadow: 0 0 40px rgba(16, 185, 129, 0.45);
+}
+
+.result-saved {
+  border-color: rgba(245, 158, 11, 0.85) !important;
+  box-shadow: 0 0 40px rgba(245, 158, 11, 0.45);
+}
+
+.result-miss {
+  border-color: rgba(244, 63, 94, 0.85) !important;
+  box-shadow: 0 0 40px rgba(244, 63, 94, 0.45);
+}
+
+/* ========================================== */
+/* Stage 4: Screen Shake & Celebration FX     */
+/* ========================================== */
+@keyframes screenShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-4px, 2px, 0); }
+  40% { transform: translate3d(4px, -2px, 0); }
+  60% { transform: translate3d(-3px, -1px, 0); }
+  80% { transform: translate3d(3px, 1px, 0); }
+}
+
+.stage-shake {
+  animation: screenShake 0.32s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes confettiPop {
+  0% {
+    transform: translate(0, 0) scale(0.6) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx, 40px), var(--ty, -60px)) scale(1.1) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+.celebration-particle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: confettiPop 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Responsive Touch Targets */
+button,
+.target-zone {
+  touch-action: manipulation;
+}
+
+/* ========================================== */
+/* STAGE 2: TARGET GRID, POWER METER & ACTION */
+/* ========================================== */
+
+/* 3x3 Target Grid Cells inside SVG */
+.target-cell {
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.target-zone-rect {
+  fill: rgba(15, 23, 42, 0.08);
+  stroke: rgba(255, 255, 255, 0.18);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+  transition: fill 0.18s ease, stroke 0.18s ease, stroke-width 0.18s ease;
+}
+
+.target-ring {
+  fill: rgba(255, 255, 255, 0.04);
+  stroke: rgba(255, 255, 255, 0.38);
+  stroke-width: 2;
+  transition: transform 0.2s ease, stroke 0.2s ease, fill 0.2s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.target-dot {
+  fill: rgba(255, 255, 255, 0.45);
+  transition: fill 0.2s ease, transform 0.2s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.target-cell:hover .target-zone-rect,
+.target-cell:focus-visible .target-zone-rect {
+  fill: rgba(56, 189, 248, 0.16);
+  stroke: rgba(56, 189, 248, 0.75);
+}
+
+.target-cell:hover .target-ring {
+  stroke: #38bdf8;
+  transform: scale(1.12);
+}
+
+.target-cell.is-selected .target-zone-rect {
+  fill: rgba(245, 158, 11, 0.2);
+  stroke: #fbbf24;
+  stroke-width: 2.5;
+  stroke-dasharray: none;
+}
+
+.target-cell.is-selected .target-ring {
+  fill: rgba(245, 158, 11, 0.22);
+  stroke: #fbbf24;
+  stroke-width: 2.5;
+  transform: scale(1.22);
+  filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.9));
+}
+
+.target-cell.is-selected .target-dot {
+  fill: #fbbf24;
+  transform: scale(1.3);
+}
+
+.target-grid-group.is-locked {
+  pointer-events: none;
+  opacity: 0.35;
+  transition: opacity 0.2s ease;
+}
+
+/* Adjustable Shot Power Range Slider */
+.power-range-input {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #10b981 0%, #f59e0b 65%, #ef4444 100%);
+  outline: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.power-range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #0f172a;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.power-range-input::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.power-range-input::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #0f172a;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+  cursor: pointer;
+}
+
+/* Goalkeeper Dive Transition */
+.keeper-diving {
+  animation: none !important;
+  transform-box: view-box;
+  transform-origin: 500px 165px;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.keeper-resetting {
+  animation: none !important;
+  transform-box: view-box;
+  transform-origin: 500px 165px;
+  transition: transform 0.4s ease-out;
+}
+
+/* Impact Burst Effect */
+@keyframes impactBurst {
+  0% {
+    opacity: 1;
+    transform: scale(0.4);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.5);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+.impact-active {
+  animation: impactBurst 0.45s ease-out forwards;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Result Banner States */
+.result-goal {
+  border-color: rgba(16, 185, 129, 0.85) !important;
+  box-shadow: 0 0 40px rgba(16, 185, 129, 0.55) !important;
+}
+
+.result-saved {
+  border-color: rgba(56, 189, 248, 0.85) !important;
+  box-shadow: 0 0 40px rgba(56, 189, 248, 0.55) !important;
+}
+
+.result-miss {
+  border-color: rgba(244, 63, 94, 0.85) !important;
+  box-shadow: 0 0 40px rgba(244, 63, 94, 0.55) !important;
+}
